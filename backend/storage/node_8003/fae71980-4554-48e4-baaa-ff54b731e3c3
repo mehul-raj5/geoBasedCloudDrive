@@ -1,0 +1,40 @@
+import os
+import subprocess
+
+# --- CONFIGURATION ---
+# Change this to your actual local folder path
+local_path = "/Users/mehulraj/Documents/Behul_personal"
+# ---------------------
+
+if not os.path.exists(local_path):
+    print(f"Error: The directory {local_path} does not exist.")
+    exit(1)
+
+def run_shell(cmd):
+    """Helper to run terminal commands and return the output string"""
+    return subprocess.check_output(cmd, shell=True).decode('utf-8').strip()
+
+print(f"--- Local Scan: {local_path} ---\n")
+
+# 1. Total Size (Human Readable)
+total_size = run_shell(f'du -sh "{local_path}" | cut -f1')
+print(f"Total Size: {total_size}")
+
+# 2. Total File Count (Recursive)
+# We use 'find' to count files. 
+# We ignore .DS_Store because Drive usually doesn't upload them.
+file_count = run_shell(f'find "{local_path}" -type f ! -name ".DS_Store" | wc -l')
+print(f"Total Files (excluding .DS_Store): {file_count}")
+
+print("\n" + "="*40)
+print("Breakdown of Subfolders:")
+print("Size\tFiles\tFolder Name")
+print("-" * 40)
+
+# 3. Breakdown of Subfolders
+for item in sorted(os.listdir(local_path)):
+    item_path = os.path.join(local_path, item)
+    if os.path.isdir(item_path):
+        sub_size = run_shell(f'du -sh "{item_path}" | cut -f1')
+        sub_count = run_shell(f'find "{item_path}" -type f ! -name ".DS_Store" | wc -l')
+        print(f"{sub_size}\t{sub_count}\t{item}")

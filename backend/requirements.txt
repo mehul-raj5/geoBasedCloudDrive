@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+motor
+pymongo
+pyjwt
+bcrypt
+websockets
+python-multipart
+pyspark
+passlib
+pandas
+httpx
